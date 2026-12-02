@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Welcome | My Portfolio</title>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -160,38 +161,19 @@
     </div>
   </section>
 
-  <section class="card two-parts" id="experience">
-    <div class="text">
-      <h2>Experience</h2>
-      <div class="timeline">
-        <div class="item">
-          <h3>Position Title</h3>
-          <small>Organization · 2025 – Present</small>
-          <p>Short description of what you did.</p>
-        </div>
-        <div class="item">
-          <h3>Position Title</h3>
-          <small>Organization · 2024 – 2025</small>
-          <p>Short description of what you did.</p>
-        </div>
-        <div class="item">
-          <h3>Position Title</h3>
-          <small>Organization · 2023 – 2024</small>
-          <p>Short description of what you did.</p>
-        </div>
-      </div>
+  <section class="card experience-section" id="experience">
+    <div class="experience-heading">
+      <h2>Map</h2>
+      <p>Explore places around Manolo Fortich. Select a pin or search for a place to zoom in.</p>
     </div>
-    <div class="placeholder wide"></div> <!-- work screenshot space -->
-  </section>
-
-  <section class="card" id="services">
-    <h2>Services</h2>
-    <div class="four">
-      <div class="service"><div class="placeholder icon"></div><h3>Creative Design</h3></div>
-      <div class="service"><div class="placeholder icon"></div><h3>Web Development</h3></div>
-      <div class="service"><div class="placeholder icon"></div><h3>UI/UX Design</h3></div>
-      <div class="service"><div class="placeholder icon"></div><h3>Digital Projects</h3></div>
-    </div>
+    <form class="experience-search" id="place-search" role="search">
+      <label class="visually-hidden" for="place-search-input">Search map places</label>
+      <input id="place-search-input" type="search" list="place-search-options" placeholder="Search a place..." autocomplete="off">
+      <datalist id="place-search-options"></datalist>
+      <button type="submit">Search</button>
+    </form>
+    <p class="map-status" id="map-status" aria-live="polite">Loading map...</p>
+    <div id="experience-map" aria-label="Map of selected places around Manolo Fortich and Damilag"></div>
   </section>
 
   <footer class="card two-parts contact" id="contact">
@@ -201,14 +183,16 @@
       <p class="thanks">THANK YOU FOR VISITING ♥</p>
     </div>
     <ul class="contact-list">
-      <li><div class="placeholder icon small"></div> <a href="#">Facebook</a></li>
-      <li><div class="placeholder icon small"></div> <a href="#">Instagram</a></li>
-      <li><div class="placeholder icon small"></div> <a href="#">GitHub</a></li>
-      <li><div class="placeholder icon small"></div> <a href="#">you@email.com</a></li>
+      <li><a href="https://www.facebook.com/share/19zmoS8aGJ/" target="_blank" rel="noopener noreferrer"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4Z"/></svg><span>Facebook</span></a></li>
+      <li><a href="https://www.instagram.com/shinamii_?evlk=MWo3dW1mZW1tazN3aA==" target="_blank" rel="noopener noreferrer"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li>
+      <li><a href="https://github.com/Shinamii?tab=repositories" target="_blank" rel="noopener noreferrer"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.3.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.7 2.2 3.2 1.6.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.1 1.1-2.9-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.5 10.5 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.7 1.1 2.9 0 4.3-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v3c0 .3.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/></svg><span>GitHub</span></a></li>
+      <li><a href="mailto:dugoans@gmail.com"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>dugoans@gmail.com</span></a></li>
     </ul>
+    <p class="copyright">© Sheyn. 2026</p>
     <div class="wave-bottom dark"></div>
   </footer>
 </main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

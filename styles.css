@@ -11,7 +11,7 @@
   --accent-tint: rgba(91, 184, 255, 0.12);
   --background-glow: #124b7a;
   --header-bg: rgba(7, 21, 36, 0.94);
-  --header-height: 72px;
+  --header-height: 82px;
   --page-background: url("image/bg.png");
   --background-overlay: rgba(5, 18, 34, 0.68);
 }
@@ -51,7 +51,7 @@ h3 { font-size: 17px; }
 
 .brand {
   color: var(--accent-soft);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 800;
   letter-spacing: 1.5px;
   text-decoration: none;
@@ -66,7 +66,7 @@ h3 { font-size: 17px; }
 }
 
 .site-header nav a {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   text-decoration: none;
 }
@@ -354,6 +354,74 @@ h3 { font-size: 17px; }
   border-left: 2px solid var(--accent);
 }
 
+.experience-section {
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+.experience-heading p {
+  max-width: 700px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.experience-search {
+  display: flex;
+  width: min(100%, 620px);
+  gap: 10px;
+}
+
+.experience-search input {
+  min-width: 0;
+  flex: 1;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.experience-search input::placeholder { color: var(--muted); }
+
+.experience-search button {
+  padding: 10px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--panel-light);
+  color: var(--accent-soft);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.experience-search button:hover,
+.experience-search button:focus-visible { background: var(--panel); }
+
+.map-status {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#experience-map {
+  width: 100%;
+  min-height: 380px;
+  flex: 1;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--panel);
+  color: var(--text);
+}
+
 .item { position: relative; margin-bottom: 20px; }
 .item::before {
   position: absolute;
@@ -373,13 +441,30 @@ h3 { font-size: 17px; }
 .contact h2 { font-size: 40px; }
 .thanks { color: var(--accent-soft); font-size: 13px; font-weight: 600; letter-spacing: 2px; }
 .contact-list { position: relative; margin: 0; padding: 0; list-style: none; }
-.contact-list li { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-weight: 600; }
+.contact-list li { margin-bottom: 12px; font-weight: 600; }
+.contact-list a { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.contact-list a:hover,
+.contact-list a:focus-visible { color: var(--text); }
+.contact-icon { width: 28px; height: 28px; flex: 0 0 28px; color: var(--accent); fill: currentColor; }
+.contact-list li:nth-child(2) .contact-icon,
+.contact-list li:nth-child(4) .contact-icon { fill: none; }
+.copyright {
+  position: absolute;
+  right: 24px;
+  bottom: 12px;
+  left: 24px;
+  z-index: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
 
 @media (max-width: 600px) {
-  :root { --header-height: 76px; }
+  :root { --header-height: 88px; }
   .site-header { align-items: flex-start; flex-direction: column; gap: 8px; padding: 12px 20px; }
   .site-header nav { justify-content: flex-start; gap: 16px; }
-  .site-header nav a { font-size: 13px; }
+  .site-header nav a { font-size: 14px; }
   .card { padding: 25px 20px; }
   .hero {
     min-height: calc(100svh - var(--header-height));
@@ -393,6 +478,7 @@ h3 { font-size: 17px; }
   .hero-portrait { width: min(74%, 300px); }
   .welcome-link { margin: 0 auto; }
   .about, .two-parts { grid-template-columns: 1fr; }
+  #experience-map { min-height: 420px; }
   .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact h2 { font-size: 32px; }
 }
