@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Sheena Dugoan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="home.html">SHEENA DUGOAN</a>
+  <nav aria-label="Main navigation"><a href="home.html">Home</a><a href="portfolio.html">Portfolio</a><a class="active" href="contact.html">Contact</a></nav>
+</header>
+<main class="page subpage">
+  <section class="card experience-section contact-page">
+    <div class="section-heading">
+      <p class="eyebrow">LOCATION MAP</p>
+      <h2>Contact & Places</h2>
+      <p>Explore important locations around Damilag and Manolo Fortich.</p>
+      <div class="underline"></div>
+    </div>
+    <form class="experience-search" id="place-search" role="search">
+      <label class="visually-hidden" for="place-search-input">Search map places</label>
+      <input id="place-search-input" type="search" list="place-search-options" placeholder="Search a place..." autocomplete="off">
+      <datalist id="place-search-options"></datalist>
+      <button type="submit">Search</button>
+    </form>
+    <p class="map-status" id="map-status" aria-live="polite">Loading map...</p>
+    <div id="experience-map" aria-label="Map of selected places around Manolo Fortich and Damilag"></div>
+  </section>
+  <footer class="card two-parts contact-footer">
+    <div class="text"><h2>Let's Work Together!</h2><div class="underline"></div><p class="thanks">THANK YOU FOR VISITING</p></div>
+    <ul class="contact-list">
+      <li><a href="https://www.facebook.com/share/19zmoS8aGJ/" target="_blank" rel="noopener noreferrer"><span>Facebook</span></a></li>
+      <li><a href="https://www.instagram.com/shinamii_?evlk=MWo3dW1mZW1tazN3aA==" target="_blank" rel="noopener noreferrer"><span>Instagram</span></a></li>
+      <li><a href="https://github.com/Shinamii?tab=repositories" target="_blank" rel="noopener noreferrer"><span>GitHub</span></a></li>
+      <li><a href="mailto:dugoans@gmail.com"><span>dugoans@gmail.com</span></a></li>
+    </ul>
+  </footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -32,6 +32,9 @@ if (mapElement) {
   var places = [
     { name: 'Northern Bukidnon State College', latitude: 8.359620, longitude: 124.868080 },
     { name: 'Jollibee Manolo Fortich', latitude: 8.3673813, longitude: 124.8653005 },
+    { name: 'Manolo Fortich Municipal Police Station', latitude: 8.371300, longitude: 124.857900 },
+    { name: 'Manolo Fortich Fire Station', latitude: 8.368650, longitude: 124.860620 },
+    { name: 'Manolo Fortich Parish Church', latitude: 8.367950, longitude: 124.864800 },
     { name: 'Manolo Fortich Municipal Hall', latitude: 8.371730, longitude: 124.856430 },
     { name: 'Pizzakid Manolo Fortich', latitude: 8.357463, longitude: 124.865266 },
     { name: 'Del Monte Golf Course', latitude: 8.377820, longitude: 124.837210 },
