@@ -373,7 +373,7 @@ h3 { font-size: 17px; }
   gap: 10px;
 }
 
-.experience-search input {
+.experience-search select {
   min-width: 0;
   flex: 1;
   padding: 11px 14px;
@@ -383,8 +383,6 @@ h3 { font-size: 17px; }
   color: var(--text);
   font: inherit;
 }
-
-.experience-search input::placeholder { color: var(--muted); }
 
 .experience-search button {
   padding: 10px 20px;

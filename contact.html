@@ -22,10 +22,11 @@
       <div class="underline"></div>
     </div>
     <form class="experience-search" id="place-search" role="search">
-      <label class="visually-hidden" for="place-search-input">Search map places</label>
-      <input id="place-search-input" type="search" list="place-search-options" placeholder="Search a place..." autocomplete="off">
-      <datalist id="place-search-options"></datalist>
-      <button type="submit">Search</button>
+      <label class="visually-hidden" for="place-search-input">Choose a pinned place</label>
+      <select id="place-search-input">
+        <option value="">Choose a pinned location...</option>
+      </select>
+      <button type="submit">Show</button>
     </form>
     <p class="map-status" id="map-status" aria-live="polite">Loading map...</p>
     <div id="experience-map" aria-label="Map of selected places around Manolo Fortich and Damilag"></div>

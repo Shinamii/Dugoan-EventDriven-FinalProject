@@ -28,13 +28,12 @@ if (mapElement) {
   var statusElement = document.getElementById('map-status');
   var searchForm = document.getElementById('place-search');
   var searchInput = document.getElementById('place-search-input');
-  var searchOptions = document.getElementById('place-search-options');
   var places = [
     { name: 'Northern Bukidnon State College', latitude: 8.359620, longitude: 124.868080 },
     { name: 'Jollibee Manolo Fortich', latitude: 8.3673813, longitude: 124.8653005 },
-    { name: 'Manolo Fortich Municipal Police Station', latitude: 8.371300, longitude: 124.857900 },
-    { name: 'Manolo Fortich Fire Station', latitude: 8.368650, longitude: 124.860620 },
-    { name: 'Manolo Fortich Parish Church', latitude: 8.367950, longitude: 124.864800 },
+    { name: 'Manolo Fortich Police Station', latitude: 8.36954, longitude: 124.86806 },
+    { name: 'Manolo Fortich Fire Station', latitude: 8.36935, longitude: 124.86795 },
+    { name: 'Our Lady of the Immaculate Conception Church (Manolo Fortich Parish Church)', latitude: 8.36833, longitude: 124.86556 },
     { name: 'Manolo Fortich Municipal Hall', latitude: 8.371730, longitude: 124.856430 },
     { name: 'Pizzakid Manolo Fortich', latitude: 8.357463, longitude: 124.865266 },
     { name: 'Del Monte Golf Course', latitude: 8.377820, longitude: 124.837210 },
@@ -61,19 +60,21 @@ if (mapElement) {
     places.forEach(function (place) {
       var option = document.createElement('option');
       option.value = place.name;
+      option.textContent = place.name;
       placeOptions.appendChild(option);
 
       var marker = L.marker([place.latitude, place.longitude])
         .addTo(map)
         .bindPopup('<strong>' + place.name + '</strong>');
       marker.on('click', function () {
+        searchInput.value = place.name;
         map.flyTo([place.latitude, place.longitude], 17);
         statusElement.textContent = 'Showing ' + place.name + '.';
       });
       markers.push({ place: place, marker: marker });
     });
 
-    searchOptions.appendChild(placeOptions);
+    searchInput.appendChild(placeOptions);
     map.fitBounds(markers.map(function (entry) {
       return [entry.place.latitude, entry.place.longitude];
     }), { padding: [28, 28] });
@@ -83,7 +84,7 @@ if (mapElement) {
       event.preventDefault();
       var query = searchInput.value.trim().toLocaleLowerCase();
       if (!query) {
-        statusElement.textContent = 'Enter a place name to search.';
+        statusElement.textContent = 'Choose a pinned location from the dropdown.';
         searchInput.focus();
         return;
       }
